@@ -1,7 +1,13 @@
 # Abstract
 
 The CoreMedia Marketing Integration is a _Blueprint_ extension based on the latest CoreMedia release.
+
+The current implementation supports connections for 
+* IBM Silverpop
+* Salesforce Marketing Cloud
+
 The following sections describe how you can add it to workspace, build and configure it.
+
 
 # Installation
 
@@ -12,6 +18,11 @@ Since the marketing integration is an extension, it has to be added as one to th
 * Rebuild the workspace.
 
 # Configuration
+
+The connection settings for the marketing systems is configured via content.
+Depending on the marketing system, different credentials have to be set
+in the corresponding struct property of the settings document 'MarketingSettings'.
+The example below shows the configuration entries for both marketing systems: IBM and Salesforce.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8" ?>
