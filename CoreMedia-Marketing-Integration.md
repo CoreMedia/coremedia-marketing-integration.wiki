@@ -22,7 +22,19 @@ The following sections describe how you can add it to workspace, build and confi
 Since the marketing integration is an extension, it has to be added as one to the CoreMedia workspace:
 
 * Clone this project into the extensions folder of your CoreMedia workspace
-* Add 'marketing' to the all-products.txt and use the 
+* Adept the _groupId_ and project version of the pom.xml files if required 
+* Add entry 'marketing' to file 'workspace-configuration/extensions/managed-extensions.txt'
+* Got to folder 'workspace-configuration/extensions/' and use maven command 
+```xml
+mvn dependency:copy -Dartifact=com.coremedia.tools.extensions:extensions:LATEST:jar:all -DlocalRepositoryDirectory=extensions-tool -Dtransitive=false -DoutputDirectory=tool -Dmdep.stripVersion=true -Dmdep.stripClassifier=true
+```
+
+* In the same folder, execute:
+```xml
+java -jar tool/extensions.jar --task synchronize --extension-config-file extension-config.properties --task-input-file managed-extensions.txt
+
+```
+
 * Rebuild the workspace.
 * Start the Studio and continue with the content and Studio configuration
 
