@@ -7,7 +7,7 @@ The current implementation supports connections for
 * Salesforce Marketing Cloud
 
 The following sections describe how you can add it to workspace, build and configure it.
-
+An additional section describes how you can implement marketing connections and services for other marketing systems.
 
 # Installation
 
@@ -17,11 +17,16 @@ Since the marketing integration is an extension, it has to be added as one to th
 * Add 'marketing' to the all-products.txt and use the 
 * Rebuild the workspace.
 
-# Configuration
+# Marketing Connections and Services
+
+Every marketing system integration contains of connection and services that are attached to the connection.
+Currently, the only service that is implemented is the _NewsletterService_ which is implemented for IBM and Salesforce.
+
+# Marketing System Connection Configuration
 
 The connection settings for the marketing systems is configured via content.
 Depending on the marketing system, different credentials have to be set
-in the corresponding struct property of the settings document 'MarketingSettings'.
+in the corresponding struct property of the settings document 'MarketingSettings' in folder '/Settings/Options/Settings'.
 The example below shows the configuration entries for both marketing systems: IBM and Salesforce.
 
 ```xml
@@ -62,8 +67,71 @@ The example below shows the configuration entries for both marketing systems: IB
   </settings>
   <identifier></identifier>
 </CMSettings>
+```
+
+
+The property _connectionType_ must match the bean name suffix of Spring bean class _MarketingConnection_.
+For example, the IBM _connectionType_ is set to _ibm_, so we have a Spring bean named _marketing:ibm_ in our Spring context.
+The declaration of this bean can be found in the file _component-marketing-ibm.xml_.
+So for every new _marketingConnections_ entry in this settings document, a new instance of the matching _MarketingConnection_ bean
+is created.
+ 
+# Newsletter Service Configuration (Content)
+
+So far, we have only setup the connection data for a marketing system. Since the actual 'work' is done by service
+classes which are injected to the _MarketingConnection_ we have to setup the configuration for these services too.
+
+For the _NewsletterService_, the following settings document must be created in the folder '/Settings/Options/Settings'.
+
+```xml
+<?xml version="1.0" encoding="UTF-8" ?>
+<CMSettings folder="/Settings/Options/Settings" name="NewsletterSettings"
+            xmlns:cmexport="http://www.coremedia.com/2012/cmexport">
+  <locale></locale>
+  <master>
+  </master>
+  <settings>
+    <Struct xmlns="http://www.coremedia.com/2008/struct" xmlns:xlink="http://www.w3.org/1999/xlink">
+      <StructListProperty Name="newsletters">
+        <Struct>
+          <StringProperty Name="newsletterId">ibm</StringProperty>
+          <StringProperty Name="newsletterTheme">Newsletter</StringProperty>
+          <StringProperty Name="marketingConnectionId">ibm1</StringProperty>
+          <StringProperty Name="mailFromName">CoreMedia Marketing Newsletter</StringProperty>
+          <StringProperty Name="mailFromAddress">info@coremedia.com</StringProperty>
+          <StringProperty Name="mailReplyTo">info@coremedia.com</StringProperty>
+          <StringProperty Name="deepLinkTemplate">https://pilot.silverpop.com/ux/#/composer/{0}</StringProperty>
+          <StringProperty Name="liveCaeUrl">ENTER YOUR CAE HOST HERE</StringProperty>
+          <StringProperty Name="folderPath">/</StringProperty>
+        </Struct>
+        <Struct>
+          <StringProperty Name="newsletterId">sfmc</StringProperty>
+          <StringProperty Name="newsletterTheme">Newsletter</StringProperty>
+          <StringProperty Name="marketingConnectionId">sfmc1</StringProperty>
+          <StringProperty Name="mailFromName">CoreMedia Marketing Newsletter</StringProperty>
+          <StringProperty Name="mailFromAddress">info@coremedia.com</StringProperty>
+          <StringProperty Name="mailReplyTo">info@coremedia.com</StringProperty>
+          <StringProperty Name="deepLinkTemplate"></StringProperty>
+          <StringProperty Name="liveCaeUrl">ENTER YOUR CAE HOST HERE</StringProperty>
+        </Struct>
+      </StructListProperty>
+    </Struct>
+  </settings>
+  <identifier></identifier>
+</CMSettings>
 
 ```
 
-# Supported Marketing System
+Once again, this example shows the example configuration for both newsletter services: IBM and Salesforce.
+The properties are:
+
+* _newsletterId_: Used to identify the the newsletter configuration.
+* _newsletterTheme_: The theme that should be used for the newsletter template generation. Note that only pages that have this setting will show the corresponding newsletter formular.
+* _marketingConnectionId_: This id must match the _connectionId_ configured in the _MarketingSettings_.
+* _deepLinkTemplate_: The template is used to open the pushed mail template in the marketing system's UI.
+* _liveCaeUrl_: The URL of the CAE that will serve the newsletter request and is used to generate the template that is pushed to the marketing system.
+
+# Newsletter Service Configuration (Studio)
+
+[[newsletter.png|ALT TEXT]]
 
