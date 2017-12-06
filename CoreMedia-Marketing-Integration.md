@@ -38,6 +38,9 @@ java -jar tool/extensions.jar --task synchronize --extension-config-file extensi
 * Rebuild the workspace.
 * Start the Studio and continue with the content and Studio configuration
 
+See also:
+https://documentation.coremedia.com/cms-9/artifacts/1710/webhelp/coremedia-en/content/projectExtensions.html
+
 ### Marketing Connections and Services
 
 Every marketing system integration contains of a connection and services that are attached to the connection.
