@@ -126,8 +126,8 @@ For the _NewsletterService_, the following settings document must be created in 
   </settings>
   <identifier></identifier>
 </CMSettings>
-
 ```
+
 
 Once again, this example shows the example configuration for both newsletter services: IBM and Salesforce.
 The properties are:
@@ -140,5 +140,24 @@ The properties are:
 
 # Newsletter Service Configuration (Studio)
 
+The newsletter system integration for the Studio is implemented by adding an additional tab 'Marketing' to 
+the formular definition of pages. This tab is added in the _MarketingStudioPlugin.mxml_.
+It contains the _MarketingForm_ component where the _NewsletterForm_ is added, including the connection id
+and the theme that should be used.
+
+```xml
+<newsletter:items>
+  <newsletter:NewsletterForm newsletterId="ibm" theme="Newsletter"/>
+  <newsletter:NewsletterForm newsletterId="sfmc" theme="Newsletter"/>
+</newsletter:items>
+```
+
+The example shows the _NewsletterForm_ definition for both newsletter systems: IBM and Salesforce.
+
 [[images/newsletter.png|Studio Newsletter Integration]]
+
+For other 'regular' pages, the marketing tab is still visible, but the _Newsletter_ form shows the hint
+that the page does not have a matching theme to be pushed as newsletter template. 
+
+[[images/empty_newsletter.png|Studio Newsletter Integration]]
 
