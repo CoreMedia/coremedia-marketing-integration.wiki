@@ -14,7 +14,8 @@ The current implementation supports connections for
 * Salesforce Marketing Cloud
 
 The following sections describe how you can add it to workspace, build and configure it.
-An additional section describes how you can implement marketing connections and services for other marketing systems.
+
+
 
 # Installation
 
@@ -23,11 +24,14 @@ Since the marketing integration is an extension, it has to be added as one to th
 * Clone this project into the extensions folder of your CoreMedia workspace
 * Add 'marketing' to the all-products.txt and use the 
 * Rebuild the workspace.
+* Start the Studio and continue with the content and Studio configuration
 
-# Marketing Connections and Services
+### Marketing Connections and Services
 
-Every marketing system integration contains of connection and services that are attached to the connection.
-Currently, the only service that is implemented is the _NewsletterService_ which is implemented for IBM and Salesforce.
+Every marketing system integration contains of a connection and services that are attached to the connection.
+Currently, the only service is the _NewsletterService_ which is implemented for IBM and Salesforce.
+
+
 
 # Marketing System Connection Configuration
 
@@ -76,12 +80,27 @@ The example below shows the configuration entries for both marketing systems: IB
 </CMSettings>
 ```
 
+Properties:
+* _connectionId_: The connection identifier used by services.
+* _connectionType_: The property value must match the bean name suffix of Spring bean class _MarketingConnection_.
+* _vendorName_: The name of the marketing system, used for the newsletter integration.
+* _vendorVersion_: The vendor version, optional.
+* _vendorUrl_: The vendor version, optional.
+* _enabled_: Allows to disable the marketing system.
 
-The property _connectionType_ must match the bean name suffix of Spring bean class _MarketingConnection_.
-For example, the IBM _connectionType_ is set to _ibm_, so we have a Spring bean named _marketing:ibm_ in our Spring context.
+Additional properties are marketing system specific and differ depending on the authentication mechanism used by each vendor.
+Note that the _connectionType_ value will result in creation of a Spring bean of type _MarketingConnection_, e.g.
+ 
+ ```xml
+ <bean id="marketing:ibm" class="com.coremedia.blueprint.marketing.MarketingConnection">
+   <property name="newsletterService" ref="ibmNewsletterService"/>
+ </bean>
+ ```
+ 
 The declaration of this bean can be found in the file _component-marketing-ibm.xml_.
 So for every new _marketingConnections_ entry in this settings document, a new instance of the matching _MarketingConnection_ bean
 is created.
+ 
  
 # Newsletter Service Configuration (Content)
 
@@ -141,14 +160,13 @@ The properties are:
 # Newsletter Service Configuration (Studio)
 
 The newsletter system integration for the Studio is implemented by adding an additional tab 'Marketing' to 
-the formular definition of pages. This tab is added in the _MarketingStudioPlugin.mxml_.
-It contains the _MarketingForm_ component where the _NewsletterForm_ is added, including the connection id
-and the theme that should be used.
+the formular definition of pages. This tab is added via plugin-rules in the _MarketingStudioPlugin.mxml_.
+It contains the _MarketingForm_ component where the _NewsletterForm_ is added, including the newsletter id that should be used.
 
 ```xml
 <newsletter:items>
-  <newsletter:NewsletterForm newsletterId="ibm" theme="Newsletter"/>
-  <newsletter:NewsletterForm newsletterId="sfmc" theme="Newsletter"/>
+  <newsletter:NewsletterForm newsletterId="ibm" />
+  <newsletter:NewsletterForm newsletterId="sfmc" />
 </newsletter:items>
 ```
 
