@@ -44,7 +44,7 @@ https://documentation.coremedia.com/cms-9/artifacts/1710/webhelp/coremedia-en/co
 ### Marketing Connections and Services
 
 Every marketing system integration contains of a connection and services that are attached to the connection.
-Currently, the only service is the _NewsletterService_ which is implemented for IBM and Salesforce.
+Currently, the only service is the _NewsletterService_ which is implemented for IBM, Salesforce and Marketo.
 
 
 
@@ -53,7 +53,7 @@ Currently, the only service is the _NewsletterService_ which is implemented for 
 The connection settings for the marketing systems is configured via content.
 Depending on the marketing system, different credentials have to be set
 in the corresponding struct property of the settings document 'MarketingSettings' in folder '/Settings/Options/Settings'.
-The example below shows the configuration entries for both marketing systems: IBM and Salesforce.
+The example below shows the configuration entries for the marketing systems IBM and Salesforce.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8" ?>
@@ -163,7 +163,7 @@ For the _NewsletterService_, the following settings document must be created in 
 ```
 
 
-Once again, this example shows the example configuration for both newsletter services: IBM and Salesforce.
+Once again, this example shows the example configuration for newsletter services of IBM and Salesforce.
 The properties are:
 
 * _newsletterId_: Used to identify the the newsletter configuration.
