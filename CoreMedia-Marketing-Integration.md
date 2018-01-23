@@ -21,7 +21,7 @@ The following sections describe how you can add it to workspace, build and confi
 
 The marketing extension can be installed either as maven dependency or from sources.
 
-## Installing as Maven Dependency
+## Installation using the Maven Dependency
 
 * Go to workspace-configuration/extensions
 * Download the extensions tool by executing
