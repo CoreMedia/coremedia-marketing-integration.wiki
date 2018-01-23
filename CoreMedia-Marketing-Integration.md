@@ -66,7 +66,7 @@ java -jar tool/extensions.jar --task synchronize --extension-config-file extensi
 # Marketing System Connection Configuration
 
 Every marketing system integration contains of a connection and services that are attached to the connection.
-Currently, the only service is the _NewsletterService_ which is implemented for IBM, Salesforce and Marketo.
+Currently, the only service is the _NewsletterService_.
 
 The connection settings for the marketing systems is configured via content.
 Depending on the marketing system, different credentials have to be set
@@ -203,7 +203,7 @@ It contains the _MarketingForm_ component where the _NewsletterForm_ is added, i
 </newsletter:items>
 ```
 
-The example shows the _NewsletterForm_ definition for both newsletter systems: IBM and Salesforce.
+The example shows the _NewsletterForm_ definition for the newsletter systems IBM and Salesforce.
 
 [[images/newsletter.png|Studio Newsletter Integration]]
 
