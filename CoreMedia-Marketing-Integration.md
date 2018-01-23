@@ -19,6 +19,26 @@ The following sections describe how you can add it to workspace, build and confi
 
 # Installation
 
+The marketing extension can be installed either as maven dependency or from sources.
+
+## Installing as Maven Dependency
+
+* Go to workspace-configuration/extensions
+* Download the extensions tool by executing
+
+```
+mvn dependency:copy -Dartifact=com.coremedia.tools.extensions:extensions:LATEST:jar:all -DlocalRepositoryDirectory=extensions-tool -Dtransitive=false -DoutputDirectory=tool -Dmdep.stripVersion=true -Dmdep.stripClassifier=true
+```
+
+* Add the dependency to your extensions.properties file: com.coremedia.blueprint:marketing:1.0
+* Update your extension dependencies:
+
+```
+java -jar tool/extensions.jar --task synchronize --extension-config-file extension-config.properties --task-input-file extensions.properties
+```
+
+* Rebuild your workspace
+
 Since the marketing integration is an extension, it has to be added as one to the CoreMedia workspace:
 
 * Clone this project into the extensions folder of your CoreMedia workspace
