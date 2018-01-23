@@ -19,7 +19,7 @@ The following sections describe how you can add it to workspace, build and confi
 
 # Installation
 
-The marketing extension can be installed either as maven dependency or from sources.
+The integration can be installed either as maven dependency or from sources.
 
 ## Installation using the Maven Dependency
 
@@ -31,35 +31,35 @@ mvn dependency:copy -Dartifact=com.coremedia.tools.extensions:extensions:LATEST:
 ```
 
 * Add the dependency to your extensions.properties file: com.coremedia.blueprint:marketing:1.0
-* Update your extension dependencies:
+* In the same folder, update your extension dependencies by executing:
 
 ```
 java -jar tool/extensions.jar --task synchronize --extension-config-file extension-config.properties --task-input-file extensions.properties
 ```
 
 * Rebuild your workspace
+* Start the Studio and continue with the content and Studio configuration
 
-Since the marketing integration is an extension, it has to be added as one to the CoreMedia workspace:
+## Installation using Sources
 
 * Clone this project into the extensions folder of your CoreMedia workspace
 * Adept the _groupId_ and project version of the pom.xml files if required 
-* Add entry 'marketing' to file 'workspace-configuration/extensions/managed-extensions.txt'
-* Got to folder 'workspace-configuration/extensions/' and use maven command 
-```xml
+* Add entry 'marketing' to file 'workspace-configuration/extensions/extension.properties'
+* Got to folder 'workspace-configuration/extensions/' 
+* Download the extensions tool by executing
+
+```
 mvn dependency:copy -Dartifact=com.coremedia.tools.extensions:extensions:LATEST:jar:all -DlocalRepositoryDirectory=extensions-tool -Dtransitive=false -DoutputDirectory=tool -Dmdep.stripVersion=true -Dmdep.stripClassifier=true
 ```
 
 * In the same folder, execute:
 ```xml
-java -jar tool/extensions.jar --task synchronize --extension-config-file extension-config.properties --task-input-file managed-extensions.txt
+java -jar tool/extensions.jar --task synchronize --extension-config-file extension-config.properties --task-input-file extensions.properties
 
 ```
 
 * Rebuild the workspace.
 * Start the Studio and continue with the content and Studio configuration
-
-See also:
-https://documentation.coremedia.com/cms-9/artifacts/1710/webhelp/coremedia-en/content/projectExtensions.html
 
 ### Marketing Connections and Services
 
