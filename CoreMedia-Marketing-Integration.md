@@ -188,7 +188,7 @@ The properties are:
 * _newsletterTheme_: The theme that should be used for the newsletter template generation. Note that only pages that have this setting will show the corresponding newsletter formular.
 * _marketingConnectionId_: This id must match the _connectionId_ configured in the _MarketingSettings_.
 * _deepLinkTemplate_: The template is used to open the pushed mail template in the marketing system's UI.
-* _liveCaeUrl_: The URL of the CAE that will serve the newsletter request and is used to generate the template that is pushed to the marketing system.
+* _liveCaeUrl_: The URL of the CAE that will serve the newsletter request and is used to generate the template that is pushed to the marketing system. Usually, no context path is required.
 
 # Newsletter Service Configuration (Studio)
 
