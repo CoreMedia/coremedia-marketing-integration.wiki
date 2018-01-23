@@ -21,7 +21,7 @@ The following sections describe how you can add it to workspace, build and confi
 
 The integration can be installed either as maven dependency or from sources.
 
-## Installation using the Maven Dependency
+### Installation using the Maven Dependency
 
 * Go to workspace-configuration/extensions
 * Download the extensions tool by executing
@@ -40,7 +40,7 @@ java -jar tool/extensions.jar --task synchronize --extension-config-file extensi
 * Rebuild your workspace
 * Start the Studio and continue with the content and Studio configuration
 
-## Installation using Sources
+### Installation using Sources
 
 * Clone this project into the extensions folder of your CoreMedia workspace
 * Adept the _groupId_ and project version of the pom.xml files if required 
@@ -61,14 +61,11 @@ java -jar tool/extensions.jar --task synchronize --extension-config-file extensi
 * Rebuild the workspace.
 * Start the Studio and continue with the content and Studio configuration
 
-### Marketing Connections and Services
+
+# Marketing System Connection Configuration
 
 Every marketing system integration contains of a connection and services that are attached to the connection.
 Currently, the only service is the _NewsletterService_ which is implemented for IBM, Salesforce and Marketo.
-
-
-
-# Marketing System Connection Configuration
 
 The connection settings for the marketing systems is configured via content.
 Depending on the marketing system, different credentials have to be set
