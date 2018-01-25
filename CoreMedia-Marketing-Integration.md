@@ -89,7 +89,7 @@ The example below shows the configuration entries for the marketing systems IBM 
           <StringProperty Name="connectionId">ibm1</StringProperty>
           <StringProperty Name="connectionType">ibm</StringProperty>
           <StringProperty Name="contactId"></StringProperty>
-          <StringProperty Name="vendorName">IBM Watson Campaign AutomationStringProperty>
+          <StringProperty Name="vendorName">IBM Watson Campaign Automation</StringProperty>
           <StringProperty Name="vendorVersion"></StringProperty>
           <StringProperty Name="vendorUrl"></StringProperty>
           <BooleanProperty Name="enabled">true</BooleanProperty>
