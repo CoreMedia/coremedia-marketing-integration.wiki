@@ -10,7 +10,7 @@
 The CoreMedia Marketing Integration is a _Blueprint_ extension based on the latest CoreMedia release.
 
 The current implementation supports connections for 
-* IBM Silverpop
+* IBM Watson Campaign Information
 * Salesforce Marketing Cloud
 * Marketo Marketing Automation
 
