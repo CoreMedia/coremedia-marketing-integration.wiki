@@ -46,9 +46,9 @@ java -jar tool/extensions.jar --task synchronize --extension-config-file extensi
 
 
 * Clone this project into the extensions folder of your CoreMedia workspace
-* Adept the _groupId_ and project version of the pom.xml files if required 
+* Adapt the _groupId_ and project version of the pom.xml files if required 
 * Add entry 'marketing' to file 'workspace-configuration/extensions/extension.properties'
-* Got to folder 'workspace-configuration/extensions/' 
+* Go to folder 'workspace-configuration/extensions/' 
 * Download the extensions tool by executing
 
 ```
@@ -61,7 +61,7 @@ java -jar tool/extensions.jar --task synchronize --extension-config-file extensi
 
 ```
 
-* Rebuild the workspace.
+* Rebuild the workspace
 * Start the Studio and continue with the content and Studio configuration
 
 
@@ -121,7 +121,7 @@ Properties:
 * _vendorName_: The name of the marketing system, used for the newsletter integration.
 * _vendorVersion_: The vendor version, optional.
 * _vendorUrl_: The vendor version, optional.
-* _enabled_: Allows to disable the marketing system.
+* _enabled_: Enables or disables the marketing system.
 
 Additional properties are marketing system specific and differ depending on the authentication mechanism used by each vendor.
 Note that the _connectionType_ value will result in creation of a Spring bean of type _MarketingConnection_, e.g.
@@ -187,7 +187,7 @@ Once again, this example shows the example configuration for newsletter services
 The properties are:
 
 * _newsletterId_: Used to identify the the newsletter configuration.
-* _newsletterTheme_: The theme that should be used for the newsletter template generation. Note that only pages that have this setting will show the corresponding newsletter formular.
+* _newsletterTheme_: The theme that should be used for the newsletter template generation. Note that only pages that have this setting will show the corresponding newsletter form.
 * _marketingConnectionId_: This id must match the _connectionId_ configured in the _MarketingSettings_.
 * _deepLinkTemplate_: The template is used to open the pushed mail template in the marketing system's UI.
 * _liveCaeUrl_: The URL of the CAE that will serve the newsletter request and is used to generate the template that is pushed to the marketing system. Usually, no context path is required.
@@ -195,7 +195,7 @@ The properties are:
 # Newsletter Service Configuration (Studio)
 
 The newsletter system integration for the Studio is implemented by adding an additional tab 'Marketing' to 
-the formular definition of pages. This tab is added via plugin-rules in the _MarketingStudioPlugin.mxml_.
+the form definition of pages. This tab is added via plugin-rules in the _MarketingStudioPlugin.mxml_.
 It contains the _MarketingForm_ component where the _NewsletterForm_ is added, including the newsletter id that should be used.
 
 ```xml
