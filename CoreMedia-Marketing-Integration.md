@@ -20,7 +20,7 @@ The following sections describe how you can add it to workspace, build and confi
 
 # Installation
 
-The integration can be installed either as maven dependency or from sources.
+<!-- The integration can be installed either as maven dependency or from sources.
 
 ### Installation using the Maven Dependency
 
@@ -42,6 +42,8 @@ java -jar tool/extensions.jar --task synchronize --extension-config-file extensi
 * Start the Studio and continue with the content and Studio configuration
 
 ### Installation using Sources
+-->
+
 
 * Clone this project into the extensions folder of your CoreMedia workspace
 * Adept the _groupId_ and project version of the pom.xml files if required 
